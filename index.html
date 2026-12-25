@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy New Year 2027 for Preeti</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter, Playfair Display & Dancing Script -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        script: ['Dancing Script', 'cursive'],
+                    },
+                    colors: {
+                        blush: '#fff0f5',
+                        roseLight: '#fce4ec',
+                        champagne: '#6e3b54',
+                        gold: '#e0638f',
+                        goldGlow: '#c94b78',
+                        roseSoft: '#d85786',
+                        plum: '#4a1932',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Reset & Dreamy Light Pink / Rose-Gold Theme */
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at top center, #fff7fa 0%, #fce4ec 48%, #f8bbd0 100%);
+            color: #4a1932;
+            overflow-x: hidden;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Strict single-card block layout: zero overlapping or side-by-side screens */
+        .shell {
+            display: block !important;
+            width: 100%;
+            max-width: 440px;
+            margin: 0 auto;
+            padding: 4.5rem 1rem 3rem 1rem;
+            position: relative;
+            z-index: 10;
+        }
+        .screen {
+            display: none !important;
+            width: 100%;
+        }
+        .screen.active {
+            display: block !important;
+            width: 100%;
+            animation: screenIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes screenIn {
+            from { opacity: 0; transform: translateY(14px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Ambient twinkling sparkles */
+        .star {
+            position: fixed;
+            border-radius: 50%;
+            background: #e9a2b8;
+            pointer-events: none;
+            animation: twinkle var(--duration) ease-in-out infinite;
+            opacity: var(--opacity);
+            z-index: 1;
+        }
+        @keyframes twinkle {
+            0%, 100% { transform: scale(0.8); opacity: 0.25; }
+            50% { transform: scale(1.35); opacity: 0.92; box-shadow: 0 0 10px #f48fb1, 0 0 4px #ffd1dc; }
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        /* Frosted Glass Card */
+        .card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(233, 143, 177, 0.5);
+            box-shadow: 0 22px 55px rgba(173, 76, 118, 0.16), inset 0 0 28px rgba(255, 255, 255, 0.65);
+        }
+
+        /* Shimmer Heading */
+        .gold-text {
+            background: linear-gradient(120deg, #b83b6a 0%, #e0638f 38%, #d47a57 70%, #b83b6a 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 5s linear infinite;
+        }
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+
+        /* Primary Glowing Button */
+        .btn-gold {
+            background: linear-gradient(135deg, #e0638f 0%, #ec8ca5 55%, #f2a679 100%);
+            color: #ffffff;
+            box-shadow: 0 8px 24px rgba(224, 99, 143, 0.34);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-gold:hover {
+            transform: translateY(-1px) scale(1.01);
+            box-shadow: 0 12px 28px rgba(224, 99, 143, 0.44);
+        }
+        .btn-gold:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* Vibe Selection Pills */
+        .vibe-pill {
+            border: 1.5px solid rgba(216, 87, 134, 0.28);
+            background: rgba(255, 255, 255, 0.85);
+            color: #5c2a42;
+            transition: all 0.22s ease;
+        }
+        .vibe-pill:hover {
+            border-color: rgba(224, 99, 143, 0.75);
+            background: rgba(252, 228, 236, 0.9);
+        }
+        .vibe-pill.selected {
+            border-color: #d85786;
+            background: linear-gradient(135deg, rgba(244, 143, 177, 0.42), rgba(255, 204, 188, 0.48));
+            color: #4a1932;
+            box-shadow: 0 4px 16px rgba(224, 99, 143, 0.24);
+            transform: translateY(-2px);
+        }
+
+        /* Global Canvas for Finale Fireworks & Confetti */
+        #fxCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 30;
+        }
+
+        /* Shake Animation */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            15%, 45%, 75% { transform: translateX(-8px); }
+            30%, 60%, 90% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+        }
+
+        /* Screen 3: Cozy Pastel Pink Cat Wall */
+        .cat-wall {
+            background:
+                repeating-linear-gradient(
+                    90deg,
+                    rgba(255, 255, 255, 0.3) 0px,
+                    rgba(255, 255, 255, 0.3) 18px,
+                    rgba(248, 187, 208, 0.22) 18px,
+                    rgba(248, 187, 208, 0.22) 36px
+                ),
+                linear-gradient(180deg, #ffeef4 0%, #fce0eb 100%);
+        }
+        .portrait-frame {
+            background: linear-gradient(135deg, #f7d6e0 0%, #e095ab 35%, #f5c6a5 65%, #d67a99 100%);
+            box-shadow: 0 14px 32px rgba(136, 46, 82, 0.24), inset 0 2px 4px rgba(255, 255, 255, 0.7);
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s ease;
+        }
+        .portrait-frame.scanning {
+            transform: scale(1.05);
+            box-shadow: 0 18px 40px rgba(224, 99, 143, 0.42), 0 0 26px rgba(255, 215, 0, 0.55);
+        }
+        .scan-beam {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 28px;
+            background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.85) 50%, rgba(244, 143, 177, 0.45) 100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .scan-beam.active {
+            opacity: 1;
+            animation: scanDown 1.1s ease-in-out infinite;
+        }
+        @keyframes scanDown {
+            0% { top: -28px; }
+            100% { top: 100%; }
+        }
+        #catSvgWrap {
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-origin: center bottom;
+        }
+        #catSvgWrap.zoom-screen {
+            transform: scale(1.16) translateY(4px);
+        }
+        #catSvgWrap.look-portrait {
+            transform: scale(1.05) translateY(-4px) rotate(-4deg);
+        }
+        #catSvgWrap.happy-bounce {
+            animation: happyBounce 0.55s ease-in-out infinite alternate;
+        }
+        @keyframes happyBounce {
+            from { transform: scale(1.05) translateY(0px); }
+            to { transform: scale(1.08) translateY(-7px); }
+        }
+        @keyframes tailWag {
+            0%, 100% { transform: rotate(-6deg); }
+            50% { transform: rotate(10deg); }
+        }
+        .cat-tail {
+            transform-origin: 120px 108px;
+            animation: tailWag 1.8s ease-in-out infinite;
+        }
+
+        /* Progress countdown bar (Screen 5 Firecracker Show only) */
+        @keyframes countdownShrink {
+            from { width: 100%; }
+            to { width: 0%; }
+        }
+        .countdown-active-5s {
+            animation: countdownShrink 5s linear forwards;
+        }
+
+        /* Screen 5: Dark Velvet-to-Deep-Rose Firecracker Stage */
+        .firecracker-stage {
+            background: radial-gradient(circle at center 65%, #3d1229 0%, #1d0914 55%, #0d0309 100%);
+            border: 1px solid rgba(255, 215, 130, 0.38);
+            box-shadow: 0 24px 60px rgba(13, 3, 9, 0.62), inset 0 0 40px rgba(224, 99, 143, 0.18);
+        }
+        .firecracker-spark-glow {
+            filter: drop-shadow(0 0 10px #ffd166) drop-shadow(0 0 22px #ff6b9d);
+        }
+        @keyframes fuseFlicker {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.25); opacity: 0.85; }
+        }
+        .animate-flicker {
+            animation: fuseFlicker 0.18s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen select-none">
+
+    <!-- Ambient Sparkles -->
+    <div id="starsContainer" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <!-- Global Fireworks & Confetti Canvas -->
+    <canvas id="fxCanvas"></canvas>
+
+    <!-- Top Progress Pill Bar (6 Screens) -->
+    <div class="fixed top-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 bg-white/85 backdrop-blur-md px-4 py-2 rounded-full border border-roseSoft/25 shadow-sm">
+        <span id="dot-1" class="transition-all duration-300 w-6 h-2 rounded-full bg-gold"></span>
+        <span id="dot-2" class="transition-all duration-300 w-2 h-2 rounded-full bg-roseSoft/30"></span>
+        <span id="dot-3" class="transition-all duration-300 w-2 h-2 rounded-full bg-roseSoft/30"></span>
+        <span id="dot-4" class="transition-all duration-300 w-2 h-2 rounded-full bg-roseSoft/30"></span>
+        <span id="dot-5" class="transition-all duration-300 w-2 h-2 rounded-full bg-roseSoft/30"></span>
+        <span id="dot-6" class="transition-all duration-300 w-2 h-2 rounded-full bg-roseSoft/30"></span>
+    </div>
+
+    <!-- Top-Right Admin Lock Button -->
+    <button
+        id="openAdminBtn"
+        type="button"
+        title="Protected Answers View"
+        aria-label="Open protected admin view"
+        class="fixed top-3.5 right-4 z-30 w-10 h-10 rounded-full bg-white/85 backdrop-blur-md border border-roseSoft/30 shadow-sm flex items-center justify-center text-plum hover:bg-white hover:border-gold transition-all cursor-pointer"
+    >
+        🔐
+    </button>
+
+    <!-- Strictly Block Container: One Screen Visible at a Time -->
+    <main class="shell">
+
+        <!-- SCREEN 1: NAME GATE (starts active) -->
+        <section id="screen-name" class="card screen active rounded-3xl p-7 sm:p-8 text-center relative overflow-hidden">
+            <div class="absolute -top-12 -right-12 w-36 h-36 bg-rose-300/35 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-12 -left-12 w-36 h-36 bg-amber-200/35 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-rose-200/75 to-amber-100/75 border border-roseSoft/35 mb-5 animate-float shadow-md shadow-rose-200/60">
+                <span class="text-3xl">✨</span>
+            </div>
+
+            <p class="uppercase tracking-[0.2em] text-xs text-roseSoft font-semibold mb-2">
+                A special wish to a special friend
+            </p>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold leading-tight mb-3 gold-text">
+                Happy New Year 2027
+            </h1>
+            <p class="text-champagne text-sm sm:text-base mb-7 leading-relaxed">
+                Before the countdown magic begins, let's make sure this surprise reached the right person.
+            </p>
+
+            <div class="space-y-4">
+                <div class="text-left">
+                    <label for="nameInput" class="block text-xs uppercase tracking-wider text-champagne/85 mb-2 ml-1 font-semibold">
+                        Enter your name to unlock
+                    </label>
+                    <input
+                        id="nameInput"
+                        type="text"
+                        autocomplete="off"
+                        placeholder="Type your name or nickname..."
+                        class="w-full px-4 py-3.5 rounded-2xl bg-white/95 border border-roseSoft/35 text-plum placeholder-champagne/45 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25 transition-all text-center text-lg font-medium shadow-inner"
+                    />
+                </div>
+                <button
+                    id="unlockNameBtn"
+                    type="button"
+                    class="btn-gold w-full py-3.5 px-6 rounded-2xl font-semibold text-base tracking-wide cursor-pointer"
+                >
+                    Step Inside →
+                </button>
+            </div>
+
+            <p id="entryFeedback" class="text-xs font-medium mt-3 min-h-[1.25rem]"></p>
+        </section>
+
+        <!-- SCREEN 2: 5-QUESTION QUIZ (NO HINTS) -->
+        <section id="screen-quiz" class="card screen rounded-3xl p-7 sm:p-8 text-center relative overflow-hidden">
+            <div class="absolute -top-14 left-1/2 -translate-x-1/2 w-44 h-44 bg-rose-200/40 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="flex items-center justify-between mb-4">
+                <button
+                    id="quizBackBtn"
+                    type="button"
+                    class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold text-champagne bg-white/85 border border-roseSoft/25 hover:bg-rose-50 hover:border-gold transition-all cursor-pointer"
+                >
+                    ← Back
+                </button>
+                <span id="quizCounter" class="inline-block text-[11px] uppercase tracking-[0.18em] text-roseSoft font-semibold bg-rose-100/85 px-3 py-1 rounded-full border border-roseSoft/25">
+                    QUESTION 1 OF 5
+                </span>
+                <span class="w-12"></span>
+            </div>
+
+            <p class="text-xs text-champagne/80 mb-2">
+                Hey <strong id="quizGreetingName" class="text-plum">Preeti</strong>, prove it's really you!
+            </p>
+
+            <h2 id="quizQuestionText" class="font-serif text-2xl font-bold text-plum leading-snug mb-6">
+                What do you call me the most?
+            </h2>
+
+            <div class="w-full h-1.5 bg-roseSoft/15 rounded-full overflow-hidden mb-6">
+                <div id="quizProgressBar" class="h-full bg-gradient-to-r from-gold to-amber-300 rounded-full transition-all duration-500" style="width: 20%;"></div>
+            </div>
+
+            <div class="space-y-4">
+                <input
+                    id="quizInput"
+                    type="text"
+                    autocomplete="off"
+                    placeholder="Type your answer..."
+                    class="w-full px-4 py-3.5 rounded-2xl bg-white/95 border border-roseSoft/35 text-plum placeholder-champagne/45 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25 transition-all text-center text-base font-medium shadow-inner"
+                />
+                <button
+                    id="submitQuizBtn"
+                    type="button"
+                    class="btn-gold w-full py-3.5 px-6 rounded-2xl font-semibold text-base tracking-wide cursor-pointer"
+                >
+                    Check Answer →
+                </button>
+            </div>
+
+            <p id="quizFeedback" class="text-xs font-medium mt-3 min-h-[1.25rem]"></p>
+        </section>
+
+        <!-- SCREEN 3: AUTOMATIC CAT PORTRAIT VERIFICATION -->
+        <section id="screen-cat" class="screen cat-wall rounded-3xl p-6 sm:p-7 text-center relative overflow-hidden border border-roseSoft/40 shadow-2xl shadow-rose-200/60">
+            <div class="flex justify-start mb-1 relative z-20">
+                <button
+                    id="catBackBtn"
+                    type="button"
+                    class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold text-champagne bg-white/85 border border-roseSoft/30 hover:bg-white hover:border-gold transition-all cursor-pointer shadow-sm"
+                >
+                    ← Back
+                </button>
+            </div>
+
+            <!-- Hanging Rose-Gold Portrait Frame -->
+            <div class="flex flex-col items-center relative z-10">
+                <div class="w-3 h-3 rounded-full bg-gradient-to-br from-amber-200 to-roseSoft shadow-sm mb-0.5"></div>
+                <svg class="w-28 h-6 -mb-1 text-roseSoft/70" viewBox="0 0 120 24" fill="none">
+                    <path d="M60 2 L12 24 M60 2 L108 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+
+                <div id="portraitFrame" class="portrait-frame p-2.5 rounded-2xl relative w-44">
+                    <div class="relative rounded-xl overflow-hidden bg-white aspect-[4/5] border border-white/80">
+                        <img
+                            id="portraitImg"
+                            src="watermarked_img_15081117329441454316.png"
+                            alt="Pretty Preeti Portrait"
+                            class="w-full h-full object-cover object-top"
+                            onerror="this.style.display='none'; var fb=document.getElementById('portraitFallback'); if(fb){fb.style.display='flex';}"
+                        />
+                        <div
+                            id="portraitFallback"
+                            class="hidden w-full h-full bg-gradient-to-br from-blush via-roseLight to-amber-50 flex-col items-center justify-center p-4 text-center"
+                        >
+                            <svg viewBox="0 0 80 80" class="w-16 h-16 mb-2" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="40" cy="40" r="36" fill="#fce4ec" stroke="#e0638f" stroke-width="2.5" />
+                                <circle cx="40" cy="31" r="11" fill="#e095ab" />
+                                <path d="M22 60 C22 48 58 48 58 60" fill="#e095ab" />
+                            </svg>
+                            <p class="font-script text-2xl text-goldGlow leading-tight">Pretty Preeti</p>
+                            <p class="text-[10px] uppercase tracking-widest text-champagne/70 mt-1">VIP Portrait</p>
+                        </div>
+
+                        <div id="scanBeam" class="scan-beam"></div>
+
+                        <button
+                            id="changePhotoBtn"
+                            type="button"
+                            title="Upload Portrait Photo"
+                            aria-label="Upload Portrait Photo"
+                            class="absolute top-1.5 right-1.5 z-20 w-7 h-7 rounded-full bg-white/90 backdrop-blur-sm border border-roseSoft/35 text-xs flex items-center justify-center shadow-sm hover:bg-white hover:scale-105 transition-all cursor-pointer"
+                        >
+                            📷
+                        </button>
+                        <input id="portraitFileInput" type="file" accept="image/*" class="hidden" />
+                    </div>
+                    <div class="mt-1.5 bg-white/90 rounded-full px-3 py-0.5 text-[10px] font-semibold tracking-wider text-plum uppercase inline-block shadow-sm">
+                        Pretty Preeti ✨
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enlarged Thought Bubble -->
+            <div class="relative z-20 mt-4 mb-2 min-h-[5.5rem] flex items-center justify-center px-1">
+                <div id="thoughtBubble" class="bg-white/95 border-2 border-roseSoft/40 rounded-2xl px-5 py-3.5 shadow-lg w-full max-w-sm relative opacity-0 translate-y-2 transition-all duration-300">
+                    <p id="thoughtText" class="text-[1.2rem] sm:text-[1.25rem] font-bold text-plum leading-snug">
+                        Wait one last time...
+                    </p>
+                    <span class="absolute -bottom-2.5 left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-white border-2 border-roseSoft/35"></span>
+                </div>
+            </div>
+
+            <!-- Animated SVG Detective Cat -->
+            <div class="flex justify-center relative z-10 mt-1">
+                <div id="catSvgWrap" class="w-40">
+                    <svg viewBox="0 0 180 140" class="w-full h-auto drop-shadow-md" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="90" cy="128" rx="52" ry="8" fill="#d85786" opacity="0.16" />
+                        <g class="cat-tail">
+                            <path d="M122 108 Q154 96 146 68 Q142 54 134 62 Q130 70 138 78 Q140 94 118 102 Z" fill="#fff6f9" stroke="#e39bb5" stroke-width="2.5" />
+                        </g>
+                        <ellipse cx="90" cy="100" rx="34" ry="26" fill="#fff8fa" stroke="#e39bb5" stroke-width="2.5" />
+                        <path d="M68 82 Q90 92 112 82" stroke="#e0638f" stroke-width="4" stroke-linecap="round" fill="none" />
+                        <circle cx="90" cy="88" r="5" fill="#ffd166" stroke="#d49b2a" stroke-width="1.5" />
+
+                        <g id="catHead">
+                            <path d="M60 44 L54 18 L78 34 Z" fill="#fff8fa" stroke="#e39bb5" stroke-width="2.5" stroke-linejoin="round" />
+                            <path d="M62 40 L59 24 L74 34 Z" fill="#f7b2c9" />
+                            <path d="M120 44 L126 18 L102 34 Z" fill="#fff8fa" stroke="#e39bb5" stroke-width="2.5" stroke-linejoin="round" />
+                            <path d="M118 40 L121 24 L106 34 Z" fill="#f7b2c9" />
+                            <ellipse cx="90" cy="56" rx="36" ry="29" fill="#fff8fa" stroke="#e39bb5" stroke-width="2.5" />
+                            <ellipse cx="66" cy="63" rx="6" ry="3.5" fill="#f48fb1" opacity="0.55" />
+                            <ellipse cx="114" cy="63" rx="6" ry="3.5" fill="#f48fb1" opacity="0.55" />
+
+                            <g id="catNormalEyes">
+                                <circle cx="76" cy="53" r="6.5" fill="#4a1932" />
+                                <circle id="pupilL" cx="76" cy="53" r="2.2" fill="#ffffff" />
+                                <circle cx="104" cy="53" r="6.5" fill="#4a1932" />
+                                <circle id="pupilR" cx="104" cy="53" r="2.2" fill="#ffffff" />
+                            </g>
+
+                            <g id="catSquintEyes" style="display:none;">
+                                <path d="M68 53 L83 55" stroke="#4a1932" stroke-width="3.5" stroke-linecap="round" />
+                                <path d="M112 53 L97 55" stroke="#4a1932" stroke-width="3.5" stroke-linecap="round" />
+                                <path d="M68 48 L82 47" stroke="#d85786" stroke-width="2" stroke-linecap="round" />
+                                <path d="M112 48 L98 47" stroke="#d85786" stroke-width="2" stroke-linecap="round" />
+                            </g>
+
+                            <g id="catHeartEyes" style="display:none;">
+                                <path d="M76 58 C70 53 69 47 73 46 C75 45.5 76 48 76 48 C76 48 77 45.5 79 46 C83 47 82 53 76 58 Z" fill="#e0638f" />
+                                <path d="M104 58 C98 53 97 47 101 46 C103 45.5 104 48 104 48 C104 48 105 45.5 107 46 C111 47 110 53 104 58 Z" fill="#e0638f" />
+                            </g>
+
+                            <path d="M87 60 L93 60 L90 64 Z" fill="#e0638f" />
+                            <path d="M83 66 Q87 70 90 66 Q93 70 97 66" stroke="#4a1932" stroke-width="2" fill="none" stroke-linecap="round" />
+                            <path d="M52 58 L64 59 M51 64 L64 63 M128 58 L116 59 M129 64 L116 63" stroke="#d89ab2" stroke-width="1.8" stroke-linecap="round" />
+                        </g>
+
+                        <g id="catMagnifier" style="display:none;">
+                            <line x1="120" y1="68" x2="132" y2="86" stroke="#b86b43" stroke-width="4" stroke-linecap="round" />
+                            <circle cx="113" cy="57" r="13" fill="rgba(255,255,255,0.45)" stroke="#d49b2a" stroke-width="3" />
+                            <path d="M107 52 Q111 48 115 51" stroke="#ffffff" stroke-width="2" stroke-linecap="round" fill="none" />
+                        </g>
+
+                        <ellipse cx="74" cy="121" rx="11" ry="7" fill="#fff8fa" stroke="#e39bb5" stroke-width="2.2" />
+                        <ellipse cx="106" cy="121" rx="11" ry="7" fill="#fff8fa" stroke="#e39bb5" stroke-width="2.2" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Celebratory Popup Banner (NO auto-advance timer or countdown bar) -->
+            <div id="verifyPopup" class="hidden mt-3 bg-white/95 backdrop-blur-md border-2 border-gold/60 rounded-2xl p-4 shadow-xl relative z-30">
+                <p class="font-serif text-lg font-bold text-plum mb-1">
+                    Yes! It's actually cutie and pretty Preeti! 💖✨
+                </p>
+                <p class="text-xs text-champagne mb-3">
+                    Identity verified with 1000% cuteness!
+                </p>
+                <button id="skipToVibeBtn" type="button" class="btn-gold w-full py-2.5 px-5 rounded-xl font-semibold text-sm cursor-pointer">
+                    Continue →
+                </button>
+            </div>
+        </section>
+
+        <!-- SCREEN 4: 2027 VIBE PICKER -->
+        <section id="screen-vibe" class="card screen rounded-3xl p-7 sm:p-8 text-center relative overflow-hidden">
+            <div class="absolute -top-14 left-1/2 -translate-x-1/2 w-44 h-44 bg-rose-200/40 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="flex items-center justify-between mb-3">
+                <button
+                    id="vibeBackBtn"
+                    type="button"
+                    class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold text-champagne bg-white/85 border border-roseSoft/25 hover:bg-rose-50 hover:border-gold transition-all cursor-pointer"
+                >
+                    ← Back
+                </button>
+                <span class="inline-block text-[11px] uppercase tracking-[0.18em] text-roseSoft font-semibold bg-rose-100/85 px-3 py-1 rounded-full border border-roseSoft/25">
+                    Your 2027 Energy
+                </span>
+                <span class="w-12"></span>
+            </div>
+
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-1 mb-2 text-plum">
+                You passed, <span id="vibeGreetingName" class="gold-text">Preeti</span>!
+            </h2>
+            <p class="text-champagne text-sm mb-6">
+                Pick the vibe you want most for 2027 — or write your own word below.
+            </p>
+
+            <div class="grid grid-cols-2 gap-3 mb-5">
+                <button type="button" data-vibe="More Adventures" class="vibe-pill p-3.5 rounded-2xl text-sm font-medium flex flex-col items-center gap-1 cursor-pointer">
+                    <span class="text-xl">🏔️</span>
+                    <span>More Adventures</span>
+                </button>
+                <button type="button" data-vibe="Endless Laughs" class="vibe-pill p-3.5 rounded-2xl text-sm font-medium flex flex-col items-center gap-1 cursor-pointer selected">
+                    <span class="text-xl">😂</span>
+                    <span>Endless Laughs</span>
+                </button>
+                <button type="button" data-vibe="Big Dreams" class="vibe-pill p-3.5 rounded-2xl text-sm font-medium flex flex-col items-center gap-1 cursor-pointer">
+                    <span class="text-xl">🌟</span>
+                    <span>Big Dreams</span>
+                </button>
+                <button type="button" data-vibe="Peace & Glow" class="vibe-pill p-3.5 rounded-2xl text-sm font-medium flex flex-col items-center gap-1 cursor-pointer">
+                    <span class="text-xl">🌸</span>
+                    <span>Peace &amp; Glow</span>
+                </button>
+            </div>
+
+            <div class="mb-6">
+                <div class="flex items-center gap-2 my-3">
+                    <span class="h-px flex-1 bg-roseSoft/25"></span>
+                    <span class="text-[11px] uppercase tracking-widest text-champagne/70 font-medium">or your own word</span>
+                    <span class="h-px flex-1 bg-roseSoft/25"></span>
+                </div>
+                <input
+                    id="customVibeInput"
+                    type="text"
+                    maxlength="30"
+                    autocomplete="off"
+                    placeholder="e.g., Courage, Magic, Joy..."
+                    class="w-full px-4 py-3 rounded-2xl bg-white/95 border border-roseSoft/35 text-plum placeholder-champagne/45 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25 transition-all text-center text-base shadow-inner"
+                />
+            </div>
+
+            <button
+                id="lightUpBtn"
+                type="button"
+                class="btn-gold w-full py-3.5 px-6 rounded-2xl font-semibold text-base tracking-wide cursor-pointer"
+            >
+                Light Up 2027 →
+            </button>
+        </section>
+
+        <!-- SCREEN 5: FULL-OPACITY FIRECRACKER CELEBRATION -->
+        <section id="screen-firecracker" class="screen firecracker-stage rounded-3xl p-5 sm:p-6 text-center relative overflow-hidden">
+            <canvas id="firecrackerCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+            <div class="relative z-10 flex flex-col justify-between min-h-[420px]">
+                <div class="flex items-center justify-between">
+                    <button
+                        id="firecrackerBackBtn"
+                        type="button"
+                        class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold text-rose-100 bg-white/15 border border-white/25 hover:bg-white/25 transition-all cursor-pointer backdrop-blur-md"
+                    >
+                        ← Back
+                    </button>
+                    <span class="inline-block text-[11px] uppercase tracking-[0.18em] text-amber-200 font-semibold bg-white/10 px-3 py-1 rounded-full border border-amber-200/30 backdrop-blur-md">
+                        🎆 2027 Celebration
+                    </span>
+                    <span class="w-12"></span>
+                </div>
+
+                <div id="crackerCenterWrap" class="flex flex-col items-center justify-center my-4 transition-all duration-300">
+                    <svg viewBox="0 0 120 180" class="w-28 h-40 firecracker-spark-glow" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M60 58 Q60 32 76 22" stroke="#f5d0a9" stroke-width="4" fill="none" stroke-linecap="round" />
+                        <g id="fuseSparkGroup" class="animate-flicker" transform="translate(76, 22)">
+                            <circle cx="0" cy="0" r="10" fill="rgba(255, 214, 102, 0.35)" />
+                            <circle cx="0" cy="0" r="6" fill="#fff3b0" />
+                            <path d="M0 -13 L2.5 -3 L13 0 L2.5 3 L0 13 L-2.5 3 L-13 0 L-2.5 -3 Z" fill="#ffd166" />
+                        </g>
+                        <rect x="38" y="58" width="44" height="92" rx="10" fill="url(#crackerBodyGrad)" stroke="#ffd166" stroke-width="2.5" />
+                        <rect x="38" y="76" width="44" height="10" fill="#ffd166" opacity="0.9" />
+                        <rect x="38" y="122" width="44" height="10" fill="#ffd166" opacity="0.9" />
+                        <circle cx="52" cy="102" r="3" fill="#4a1932" />
+                        <circle cx="68" cy="102" r="3" fill="#4a1932" />
+                        <path d="M55 110 Q60 115 65 110" stroke="#4a1932" stroke-width="2.2" fill="none" stroke-linecap="round" />
+                        <circle cx="46" cy="107" r="3" fill="#ff8fab" opacity="0.8" />
+                        <circle cx="74" cy="107" r="3" fill="#ff8fab" opacity="0.8" />
+                        <rect x="34" y="52" width="52" height="10" rx="5" fill="#d85786" stroke="#ffd166" stroke-width="2" />
+                        <defs>
+                            <linearGradient id="crackerBodyGrad" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#ff4d7d" />
+                                <stop offset="50%" stop-color="#e03a6d" />
+                                <stop offset="100%" stop-color="#b81d52" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+
+                <div class="space-y-3 bg-black/35 backdrop-blur-md border border-white/15 rounded-2xl p-4">
+                    <p class="font-serif text-lg font-bold text-amber-100 leading-snug">
+                        Lighting up 2027 for you, <span id="firecrackerName" class="text-rose-300">Preeti</span>...
+                    </p>
+                    <div class="w-full h-1.5 bg-white/20 rounded-full overflow-hidden">
+                        <div id="firecrackerCountdownBar" class="h-full bg-gradient-to-r from-amber-300 via-rose-400 to-white"></div>
+                    </div>
+                    <button id="revealWishBtn" type="button" class="btn-gold w-full py-2.5 px-5 rounded-xl font-semibold text-sm cursor-pointer">
+                        Reveal Wish →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 6: GRAND FINALE WISH -->
+        <section id="screen-wish" class="card screen rounded-3xl p-7 sm:p-8 text-center relative overflow-hidden">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-56 h-28 bg-gold/25 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="flex items-center justify-between mb-3">
+                <button
+                    id="finaleBackBtn"
+                    type="button"
+                    class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold text-champagne bg-white/85 border border-roseSoft/25 hover:bg-rose-50 hover:border-gold transition-all cursor-pointer"
+                >
+                    ← Back
+                </button>
+                <span class="text-xs uppercase tracking-[0.2em] text-goldGlow font-semibold">
+                    🥂 Cheers to 2027
+                </span>
+                <span class="w-12"></span>
+            </div>
+
+            <h1 class="font-serif text-3xl font-bold leading-tight mb-2 gold-text">
+                Happy New Year 2027, <span id="finaleNameTitle">Preeti</span>!
+            </h1>
+
+            <p class="font-script text-2xl text-roseSoft mb-5">
+                Here's to <span id="chosenVibeBadge" class="underline decoration-gold/50 underline-offset-4">Endless Laughs</span> &amp; unforgettable days
+            </p>
+
+            <div class="bg-white/75 border border-roseSoft/25 rounded-2xl p-5 text-left space-y-3 text-plum/90 text-sm leading-relaxed mb-6 shadow-sm">
+                <p>Dear pagal Pecha, 🥹</p>
+                <p>
+                    Thank you for everything — for being a friend, a well-wisher, a companion, someone I can truly trust, and for always supporting me even when I'm bad at something... 🤍
+                </p>
+                <p>
+                    Tune yaar meko special feel karwa diya 😅✨ Meko pata nahi tu kya sochti hai mere baare mein, but for me, you are always special, cutieeeee! 💖
+                </p>
+                <p>
+                    And finally, ye toh main Happy New Year bolne ke liye likh raha tha, lekin bas thank you hi bolte reh gaya... 😂
+                </p>
+                <p>
+                    Waise Happy New Year 🥹🥹🫂 pechaaaaa bruhhhh! 🎉
+                </p>
+                <p>
+                    I wish teri saari tensions door ho jayein is upcoming saal mein, aur teri jo chhoti-chhoti dreams hain na, woh sab poori ho jayein ✨ Main ye nahi kahunga ki next year bhi tu mere saath aise hi dost banke reh, kyunki ye bolne se main matlabi lagunga na 😅 Par haan, hamesha chaahunga ki tu meri dost banke rahe... Balki ye bolunga ki tu jahan bhi rahe, khush rahe yaar 💫 Bahut aage jaye aur meko bhoolna mat haan, please 🥺🙏
+                </p>
+                <p>
+                    Once again, wishing that the upcoming year becomes the happiest year for you! 😁🎆
+                </p>
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+                <button id="fireworksBtn" type="button" class="btn-gold w-full py-3 px-5 rounded-2xl font-semibold text-sm cursor-pointer">
+                    Launch More Fireworks ✨
+                </button>
+                <button id="replayBtn" type="button" class="w-full py-3 px-5 rounded-2xl font-medium text-sm text-plum border border-roseSoft/35 bg-white/80 hover:bg-rose-50 hover:border-gold transition-all cursor-pointer">
+                    Start Again
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Password-Protected Admin Modal (No <form> tags) -->
+    <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-plum/45 backdrop-blur-sm p-4">
+        <div id="adminCard" class="bg-white rounded-3xl w-full max-w-md max-h-[85vh] overflow-y-auto p-6 shadow-2xl border border-roseSoft/30 text-plum">
+            <div id="adminAuthView">
+                <div class="text-center mb-5">
+                    <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-roseLight text-2xl mb-2">🔒</div>
+                    <h2 class="font-serif text-2xl font-bold text-plum">Biswa's Dashboard</h2>
+                    <p class="text-xs text-champagne mt-1">Enter the password to view submitted quiz answers.</p>
+                </div>
+
+                <div class="space-y-3">
+                    <input
+                        id="adminPassInput"
+                        type="password"
+                        autocomplete="off"
+                        placeholder="Enter password..."
+                        class="w-full px-4 py-3 rounded-2xl bg-blush/50 border border-roseSoft/35 text-plum placeholder-champagne/50 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25 text-center"
+                    />
+                    <button id="adminLoginBtn" type="button" class="btn-gold w-full py-3 rounded-2xl font-semibold text-sm cursor-pointer">
+                        Unlock Dashboard
+                    </button>
+                </div>
+
+                <p id="adminFeedback" class="text-xs text-roseSoft font-medium text-center mt-2 min-h-[1rem]"></p>
+
+                <button id="closeAdminBtn1" type="button" class="mt-3 w-full py-2.5 rounded-2xl text-xs font-semibold text-champagne bg-roseLight/60 hover:bg-roseLight transition-all cursor-pointer">
+                    Close
+                </button>
+            </div>
+
+            <div id="adminDataView" class="hidden">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h2 class="font-serif text-xl font-bold text-plum">Submitted Answers</h2>
+                        <p class="text-[11px] text-champagne">Saved in this browser's localStorage</p>
+                    </div>
+                    <span id="logCountBadge" class="text-xs font-semibold bg-roseLight text-goldGlow px-2.5 py-1 rounded-full">0</span>
+                </div>
+
+                <div id="adminLogsList" class="space-y-2.5 max-h-[50vh] overflow-y-auto pr-1 mb-4"></div>
+
+                <div class="flex gap-2">
+                    <button id="clearLogsBtn" type="button" class="flex-1 py-2.5 rounded-2xl text-xs font-semibold text-roseSoft border border-roseSoft/35 bg-white hover:bg-rose-50 transition-all cursor-pointer">
+                        Clear Logs
+                    </button>
+                    <button id="lockCloseAdminBtn" type="button" class="flex-1 py-2.5 rounded-2xl text-xs font-semibold text-white bg-plum hover:opacity-90 transition-all cursor-pointer">
+                        Lock &amp; Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            function initApp() {
+                const $ = (id) => document.getElementById(id);
+
+                const ALLOWED_NAMES = ['preeti', 'pecha', 'jangyasheni'];
+                const ADMIN_PASSWORD = 'Bg@12345';
+                const STORAGE_KEY = 'sonder_preeti_2027_logs_v1';
+                const PORTRAIT_STORAGE_KEY = 'sonder_preeti_2027_portrait_v1';
+
+                const SCREEN_ORDER = [
+                    'screen-name',
+                    'screen-quiz',
+                    'screen-cat',
+                    'screen-vibe',
+                    'screen-firecracker',
+                    'screen-wish'
+                ];
+
+                const QUIZ_QUESTIONS = [
+                    {
+                        number: 1,
+                        question: 'What do you call me the most?',
+                        check: (val) => /^fro{2,}$/i.test(val) || /^saguna$/i.test(val)
+                    },
+                    {
+                        number: 2,
+                        question: 'What do I call you the most?',
+                        check: (val) => /^pecha$/i.test(val) || /^bruh{2,}$/i.test(val) || /^bhidu$/i.test(val)
+                    },
+                    {
+                        number: 3,
+                        question: 'We decided whoever reaches a place first will video call the other. Which place was that?',
+                        check: (val) => /chandratal|chandrataal/i.test(val)
+                    },
+                    {
+                        number: 4,
+                        question: 'Is Preeti pagal?',
+                        check: (val) => /^(yes|yeah|yep|haa|haan|y)$/i.test(val)
+                    },
+                    {
+                        number: 5,
+                        question: 'Is Biswa pagal?',
+                        check: (val) => /^(no|nope|nahi|na|n)$/i.test(val)
+                    }
+                ];
+
+                let unlockedName = 'Preeti';
+                let currentQuizIndex = 0;
+                let selectedVibe = 'Endless Laughs';
+                let fireworkInterval = null;
+                let verifyTimers = [];
+                let crackerTimers = [];
+                let crackerRafId = null;
+                let crackerInterval = null;
+                let crackerParticles = [];
+                let crackerEmbers = [];
+
+                /* Ambient sparkles */
+                const starsContainer = $('starsContainer');
+                if (starsContainer) {
+                    for (let i = 0; i < 48; i++) {
+                        const star = document.createElement('div');
+                        star.className = 'star';
+                        const size = Math.random() * 2.5 + 1;
+                        star.style.width = size + 'px';
+                        star.style.height = size + 'px';
+                        star.style.top = (Math.random() * 100) + '%';
+                        star.style.left = (Math.random() * 100) + '%';
+                        star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+                        star.style.setProperty('--opacity', (Math.random() * 0.6 + 0.25).toFixed(2));
+                        starsContainer.appendChild(star);
+                    }
+                }
+
+                /* Global fireworks & confetti canvas */
+                const canvas = $('fxCanvas');
+                const ctx = canvas ? canvas.getContext('2d') : null;
+                const COLORS = ['#db2777', '#e11d48', '#f59e0b', '#9333ea', '#ec4899', '#0891b2'];
+                let particles = [];
+                let confetti = [];
+
+                function resizeCanvas() {
+                    if (!canvas) return;
+                    canvas.width = window.innerWidth;
+                    canvas.height = window.innerHeight;
+                }
+                window.addEventListener('resize', resizeCanvas);
+                resizeCanvas();
+
+                function spawnBurst(x, y, count, speed) {
+                    if (!canvas) return;
+                    const c = count || 64;
+                    const s = speed || 0.34;
+                    const burstColor = COLORS[Math.floor(Math.random() * COLORS.length)];
+                    for (let i = 0; i < c; i++) {
+                        const t = (Math.PI * 2 * i) / c;
+                        // Parametric heart curve equations
+                        const hx = 16 * Math.pow(Math.sin(t), 3);
+                        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+                        const jitter = 0.94 + Math.random() * 0.12;
+                        const vx = hx * s * jitter;
+                        const vy = hy * s * jitter;
+                        particles.push({
+                            x: x,
+                            y: y,
+                            prevX: x,
+                            prevY: y,
+                            vx: vx,
+                            vy: vy,
+                            alpha: 1.0,
+                            decay: 0.0085,
+                            color: i % 3 === 0 ? COLORS[Math.floor(Math.random() * COLORS.length)] : burstColor,
+                            size: Math.random() * 2.4 + 3.4,
+                            isHeart: true
+                        });
+                    }
+                }
+
+                function launchRandomFirework() {
+                    if (!canvas) return;
+                    spawnBurst(
+                        canvas.width * (0.18 + Math.random() * 0.64),
+                        canvas.height * (0.16 + Math.random() * 0.48),
+                        68,
+                        0.34 + Math.random() * 0.08
+                    );
+                }
+
+                function launchFireworkBarrage() {
+                    if (!canvas) return;
+                    const spots = [
+                        [0.24, 0.24],
+                        [0.76, 0.26],
+                        [0.50, 0.20],
+                        [0.30, 0.48],
+                        [0.70, 0.46]
+                    ];
+                    spots.forEach((pt, idx) => {
+                        setTimeout(() => {
+                            spawnBurst(canvas.width * pt[0], canvas.height * pt[1], 72, 0.36);
+                        }, idx * 220);
+                    });
+                }
+
+                function spawnConfetti(count) {
+                    if (!canvas) return;
+                    const c = count || 55;
+                    for (let i = 0; i < c; i++) {
+                        confetti.push({
+                            x: Math.random() * canvas.width,
+                            y: -15 - Math.random() * 140,
+                            w: Math.random() * 9 + 5,
+                            h: Math.random() * 5 + 3,
+                            vx: (Math.random() - 0.5) * 2.4,
+                            vy: Math.random() * 2.5 + 2.2,
+                            rot: Math.random() * Math.PI * 2,
+                            rotSpeed: (Math.random() - 0.5) * 0.14,
+                            color: COLORS[Math.floor(Math.random() * COLORS.length)]
+                        });
+                    }
+                }
+
+                function animateFX() {
+                    if (ctx && canvas) {
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                        for (let i = particles.length - 1; i >= 0; i--) {
+                            const p = particles[i];
+                            p.prevX = p.x;
+                            p.prevY = p.y;
+                            p.x += p.vx;
+                            p.y += p.vy;
+                            if (p.isHeart) {
+                                // Minimal gravity and smooth deceleration so the heart shape expands crisply
+                                p.vy += 0.012;
+                                p.vx *= 0.986;
+                                p.vy *= 0.986;
+                            } else {
+                                p.vy += 0.055;
+                                p.vx *= 0.985;
+                            }
+                            p.alpha -= p.decay;
+                            if (p.alpha <= 0) {
+                                particles.splice(i, 1);
+                                continue;
+                            }
+                            ctx.save();
+                            ctx.globalAlpha = Math.max(0, Math.min(1, p.alpha));
+                            ctx.shadowBlur = 12;
+                            ctx.shadowColor = p.color;
+                            ctx.strokeStyle = p.color;
+                            ctx.lineWidth = p.size * 0.7;
+                            ctx.lineCap = 'round';
+                            ctx.beginPath();
+                            ctx.moveTo(p.prevX, p.prevY);
+                            ctx.lineTo(p.x, p.y);
+                            ctx.stroke();
+
+                            ctx.fillStyle = p.color;
+                            ctx.beginPath();
+                            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                            ctx.fill();
+                            ctx.restore();
+                        }
+
+                        for (let i = confetti.length - 1; i >= 0; i--) {
+                            const cf = confetti[i];
+                            cf.x += cf.vx;
+                            cf.y += cf.vy;
+                            cf.rot += cf.rotSpeed;
+                            if (cf.y > canvas.height + 20) {
+                                confetti.splice(i, 1);
+                                continue;
+                            }
+                            ctx.save();
+                            ctx.globalAlpha = 1;
+                            ctx.translate(cf.x, cf.y);
+                            ctx.rotate(cf.rot);
+                            ctx.fillStyle = cf.color;
+                            ctx.fillRect(-cf.w / 2, -cf.h / 2, cf.w, cf.h);
+                            ctx.restore();
+                        }
+                    }
+                    requestAnimationFrame(animateFX);
+                }
+                animateFX();
+
+                /* Helpers */
+                function shakeElement(el) {
+                    if (!el) return;
+                    el.classList.remove('animate-shake');
+                    void el.offsetWidth;
+                    el.classList.add('animate-shake');
+                }
+
+                function formatDisplayName(str) {
+                    const s = (str || '').trim();
+                    return s ? s.charAt(0).toUpperCase() + s.slice(1).toLowerCase() : 'Preeti';
+                }
+
+                function loadLogs() {
+                    try {
+                        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+                    } catch (e) {
+                        return [];
+                    }
+                }
+
+                function saveLog(entry) {
+                    try {
+                        const logs = loadLogs();
+                        logs.unshift({
+                            name: entry.name,
+                            questionNumber: entry.questionNumber,
+                            question: entry.question,
+                            answer: entry.answer,
+                            passed: entry.passed,
+                            timestamp: new Date().toLocaleString()
+                        });
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+                    } catch (e) {
+                        // ignore storage quota errors
+                    }
+                }
+
+                function clearVerifyTimers() {
+                    verifyTimers.forEach((t) => clearTimeout(t));
+                    verifyTimers = [];
+                }
+
+                function stopFirecrackerShow() {
+                    crackerTimers.forEach((t) => clearTimeout(t));
+                    crackerTimers = [];
+                    if (crackerInterval) {
+                        clearInterval(crackerInterval);
+                        crackerInterval = null;
+                    }
+                    if (crackerRafId) {
+                        cancelAnimationFrame(crackerRafId);
+                        crackerRafId = null;
+                    }
+                    crackerParticles = [];
+                    crackerEmbers = [];
+                }
+
+                function showScreen(targetId) {
+                    const target = $(targetId) || $('screen-name');
+                    if (!target) return;
+
+                    clearVerifyTimers();
+                    stopFirecrackerShow();
+
+                    SCREEN_ORDER.forEach((id, idx) => {
+                        const el = $(id);
+                        const dot = $('dot-' + (idx + 1));
+                        if (el) el.classList.remove('active');
+                        if (dot) dot.className = 'transition-all duration-300 w-2 h-2 rounded-full bg-roseSoft/30';
+                    });
+
+                    target.classList.add('active');
+                    const activeIdx = SCREEN_ORDER.indexOf(target.id);
+                    if (activeIdx >= 0) {
+                        const activeDot = $('dot-' + (activeIdx + 1));
+                        if (activeDot) activeDot.className = 'transition-all duration-300 w-6 h-2 rounded-full bg-gold';
+                    }
+
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                    if (target.id === 'screen-cat') runCatVerificationSequence();
+                    if (target.id === 'screen-firecracker') startFirecrackerShow();
+
+                    if (target.id === 'screen-wish') {
+                        launchFireworkBarrage();
+                        spawnConfetti(60);
+                        if (fireworkInterval) clearInterval(fireworkInterval);
+                        fireworkInterval = setInterval(launchRandomFirework, 2100);
+                    } else if (fireworkInterval) {
+                        clearInterval(fireworkInterval);
+                        fireworkInterval = null;
+                    }
+                }
+
+                /* SCREEN 1: Strict Name Gate */
+                const nameInput = $('nameInput');
+                const unlockNameBtn = $('unlockNameBtn');
+                const entryFeedback = $('entryFeedback');
+
+                function handleNameSubmit() {
+                    if (!nameInput || !entryFeedback) return;
+                    const normalized = nameInput.value.trim().toLowerCase();
+
+                    if (!ALLOWED_NAMES.includes(normalized)) {
+                        shakeElement($('screen-name'));
+                        entryFeedback.className = 'text-xs font-medium mt-3 min-h-[1.25rem] text-roseSoft';
+                        entryFeedback.textContent = "Hmm, this surprise isn't meant for that name... try again! ✨";
+                        nameInput.focus();
+                        return;
+                    }
+
+                    unlockedName = formatDisplayName(normalized);
+                    if ($('quizGreetingName')) $('quizGreetingName').textContent = unlockedName;
+                    if ($('vibeGreetingName')) $('vibeGreetingName').textContent = unlockedName;
+                    if ($('firecrackerName')) $('firecrackerName').textContent = unlockedName;
+                    if ($('finaleNameTitle')) $('finaleNameTitle').textContent = unlockedName;
+
+                    entryFeedback.className = 'text-xs font-medium mt-3 min-h-[1.25rem] text-emerald-700';
+                    entryFeedback.textContent = 'Welcome, ' + unlockedName + '! Opening your surprise... ✨';
+                    if (canvas) spawnBurst(canvas.width / 2, canvas.height / 2, 34, 5.2);
+
+                    currentQuizIndex = 0;
+                    renderQuizQuestion();
+                    setTimeout(() => showScreen('screen-quiz'), 520);
+                }
+
+                if (nameInput) {
+                    nameInput.addEventListener('input', () => {
+                        if (entryFeedback) entryFeedback.textContent = '';
+                    });
+                    nameInput.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter') {
+                            e.preventDefault();
+                            handleNameSubmit();
+                        }
+                    });
+                }
+                if (unlockNameBtn) {
+                    unlockNameBtn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        handleNameSubmit();
+                    });
+                }
+
+                /* SCREEN 2: 5-Question Quiz */
+                const quizInput = $('quizInput');
+                const submitQuizBtn = $('submitQuizBtn');
+                const quizFeedback = $('quizFeedback');
+
+                function renderQuizQuestion() {
+                    const q = QUIZ_QUESTIONS[currentQuizIndex];
+                    if (!q) return;
+                    if ($('quizCounter')) $('quizCounter').textContent = 'QUESTION ' + q.number + ' OF ' + QUIZ_QUESTIONS.length;
+                    if ($('quizQuestionText')) $('quizQuestionText').textContent = q.question;
+                    if ($('quizProgressBar')) $('quizProgressBar').style.width = ((q.number / QUIZ_QUESTIONS.length) * 100) + '%';
+                    if (quizInput) quizInput.value = '';
+                    if (quizFeedback) quizFeedback.textContent = '';
+                }
+
+                function handleQuizSubmit() {
+                    if (!quizInput || !quizFeedback) return;
+                    const rawAnswer = quizInput.value.trim();
+                    if (!rawAnswer) {
+                        shakeElement($('screen-quiz'));
+                        quizFeedback.className = 'text-xs font-medium mt-3 min-h-[1.25rem] text-roseSoft';
+                        quizFeedback.textContent = 'Type an answer first!';
+                        return;
+                    }
+
+                    const q = QUIZ_QUESTIONS[currentQuizIndex];
+                    const cleaned = rawAnswer.replace(/\s+/g, ' ');
+                    const passed = q.check(cleaned);
+
+                    saveLog({
+                        name: unlockedName,
+                        questionNumber: q.number,
+                        question: q.question,
+                        answer: rawAnswer,
+                        passed: passed
+                    });
+
+                    if (!passed) {
+                        shakeElement($('screen-quiz'));
+                        quizFeedback.className = 'text-xs font-medium mt-3 min-h-[1.25rem] text-roseSoft';
+                        quizFeedback.textContent = 'Not quite! Try another spelling or nickname ✨';
+                        return;
+                    }
+
+                    quizFeedback.className = 'text-xs font-medium mt-3 min-h-[1.25rem] text-emerald-700';
+                    quizFeedback.textContent = 'Spot on! Moving ahead... 💖';
+                    if (canvas) spawnBurst(canvas.width / 2, canvas.height / 2, 24, 4.2);
+
+                    currentQuizIndex += 1;
+                    setTimeout(() => {
+                        if (currentQuizIndex < QUIZ_QUESTIONS.length) {
+                            renderQuizQuestion();
+                        } else {
+                            showScreen('screen-cat');
+                        }
+                    }, 440);
+                }
+
+                if (quizInput) {
+                    quizInput.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter') {
+                            e.preventDefault();
+                            handleQuizSubmit();
+                        }
+                    });
+                }
+                if (submitQuizBtn) {
+                    submitQuizBtn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        handleQuizSubmit();
+                    });
+                }
+
+                /* SCREEN 3: Automatic Cat Portrait Verification (3.5s per step, NO auto-advance timer) */
+                function runCatVerificationSequence() {
+                    const bubble = $('thoughtBubble');
+                    const thoughtText = $('thoughtText');
+                    const catWrap = $('catSvgWrap');
+                    const normalEyes = $('catNormalEyes');
+                    const squintEyes = $('catSquintEyes');
+                    const heartEyes = $('catHeartEyes');
+                    const magnifier = $('catMagnifier');
+                    const pupilL = $('pupilL');
+                    const pupilR = $('pupilR');
+                    const portraitFrame = $('portraitFrame');
+                    const scanBeam = $('scanBeam');
+                    const popup = $('verifyPopup');
+
+                    if (bubble) bubble.classList.add('opacity-0', 'translate-y-2');
+                    if (catWrap) catWrap.className = 'w-40';
+                    if (normalEyes) normalEyes.style.display = 'inline';
+                    if (squintEyes) squintEyes.style.display = 'none';
+                    if (heartEyes) heartEyes.style.display = 'none';
+                    if (magnifier) magnifier.style.display = 'none';
+                    if (pupilL) pupilL.setAttribute('cy', '53');
+                    if (pupilR) pupilR.setAttribute('cy', '53');
+                    if (portraitFrame) portraitFrame.classList.remove('scanning');
+                    if (scanBeam) scanBeam.classList.remove('active');
+                    if (popup) popup.classList.add('hidden');
+
+                    // Step 1 (0s - 3.5s)
+                    verifyTimers.push(setTimeout(() => {
+                        if (thoughtText) thoughtText.textContent = "Wait one last time...";
+                        if (bubble) bubble.classList.remove('opacity-0', 'translate-y-2');
+                    }, 150));
+
+                    // Step 2 (3.5s - 7.0s)
+                    verifyTimers.push(setTimeout(() => {
+                        if (thoughtText) thoughtText.textContent = "Let me check if it's actually the pretty Preeti or not... 🤔";
+                    }, 3500));
+
+                    // Step 3 (7.0s - 10.5s)
+                    verifyTimers.push(setTimeout(() => {
+                        if (thoughtText) thoughtText.textContent = "*squints dramatically at the screen* 👀";
+                        if (catWrap) catWrap.classList.add('zoom-screen');
+                        if (normalEyes) normalEyes.style.display = 'none';
+                        if (squintEyes) squintEyes.style.display = 'inline';
+                        if (magnifier) magnifier.style.display = 'inline';
+                    }, 7000));
+
+                    // Step 4 (10.5s - 14.0s)
+                    verifyTimers.push(setTimeout(() => {
+                        if (thoughtText) thoughtText.textContent = "*looks back at the hanging portrait* 🖼️";
+                        if (catWrap) {
+                            catWrap.classList.remove('zoom-screen');
+                            catWrap.classList.add('look-portrait');
+                        }
+                        if (squintEyes) squintEyes.style.display = 'none';
+                        if (normalEyes) normalEyes.style.display = 'inline';
+                        if (pupilL) pupilL.setAttribute('cy', '49');
+                        if (pupilR) pupilR.setAttribute('cy', '49');
+                        if (portraitFrame) portraitFrame.classList.add('scanning');
+                        if (scanBeam) scanBeam.classList.add('active');
+                    }, 10500));
+
+                    // Step 5 (14.0s — stays on Screen 3 until she taps Continue →)
+                    verifyTimers.push(setTimeout(() => {
+                        if (thoughtText) thoughtText.textContent = "100% MATCH!! 💖";
+                        if (catWrap) {
+                            catWrap.classList.remove('look-portrait');
+                            catWrap.classList.add('happy-bounce');
+                        }
+                        if (normalEyes) normalEyes.style.display = 'none';
+                        if (magnifier) magnifier.style.display = 'none';
+                        if (heartEyes) heartEyes.style.display = 'inline';
+                        if (portraitFrame) portraitFrame.classList.remove('scanning');
+                        if (scanBeam) scanBeam.classList.remove('active');
+                        if (canvas) spawnBurst(canvas.width / 2, canvas.height / 2, 46, 5.6);
+                        spawnConfetti(35);
+                        if (popup) popup.classList.remove('hidden');
+                    }, 14000));
+                }
+
+                /* Custom Portrait Photo Upload */
+                const portraitImg = $('portraitImg');
+                const portraitFallback = $('portraitFallback');
+                const changePhotoBtn = $('changePhotoBtn');
+                const portraitFileInput = $('portraitFileInput');
+
+                try {
+                    const savedPortrait = localStorage.getItem(PORTRAIT_STORAGE_KEY);
+                    if (savedPortrait && portraitImg) {
+                        portraitImg.src = savedPortrait;
+                        portraitImg.style.display = 'block';
+                        if (portraitFallback) portraitFallback.style.display = 'none';
+                    }
+                } catch (e) {
+                    // ignore
+                }
+
+                if (changePhotoBtn && portraitFileInput) {
+                    changePhotoBtn.addEventListener('click', () => portraitFileInput.click());
+                    portraitFileInput.addEventListener('change', (e) => {
+                        const file = e.target.files && e.target.files[0];
+                        if (!file) return;
+                        const reader = new FileReader();
+                        reader.onload = (ev) => {
+                            const dataUrl = ev.target.result;
+                            if (portraitImg) {
+                                portraitImg.src = dataUrl;
+                                portraitImg.style.display = 'block';
+                            }
+                            if (portraitFallback) portraitFallback.style.display = 'none';
+                            try {
+                                localStorage.setItem(PORTRAIT_STORAGE_KEY, dataUrl);
+                            } catch (err) {
+                                // ignore
+                            }
+                        };
+                        reader.readAsDataURL(file);
+                    });
+                }
+
+                /* Navigation & Back Buttons */
+                if ($('quizBackBtn')) {
+                    $('quizBackBtn').addEventListener('click', () => {
+                        if (currentQuizIndex > 0) {
+                            currentQuizIndex -= 1;
+                            renderQuizQuestion();
+                        } else {
+                            showScreen('screen-name');
+                        }
+                    });
+                }
+                if ($('catBackBtn')) {
+                    $('catBackBtn').addEventListener('click', () => {
+                        currentQuizIndex = QUIZ_QUESTIONS.length - 1;
+                        renderQuizQuestion();
+                        showScreen('screen-quiz');
+                    });
+                }
+                if ($('skipToVibeBtn')) $('skipToVibeBtn').addEventListener('click', () => showScreen('screen-vibe'));
+                if ($('vibeBackBtn')) $('vibeBackBtn').addEventListener('click', () => showScreen('screen-cat'));
+                if ($('firecrackerBackBtn')) $('firecrackerBackBtn').addEventListener('click', () => showScreen('screen-vibe'));
+                if ($('revealWishBtn')) $('revealWishBtn').addEventListener('click', () => showScreen('screen-wish'));
+                if ($('finaleBackBtn')) $('finaleBackBtn').addEventListener('click', () => showScreen('screen-vibe'));
+
+                /* SCREEN 4: Vibe Picker */
+                const vibeButtons = document.querySelectorAll('.vibe-pill');
+                const customVibeInput = $('customVibeInput');
+
+                vibeButtons.forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        vibeButtons.forEach((b) => b.classList.remove('selected'));
+                        btn.classList.add('selected');
+                        selectedVibe = btn.dataset.vibe || 'Endless Laughs';
+                        if (customVibeInput) customVibeInput.value = '';
+                    });
+                });
+
+                if (customVibeInput) {
+                    customVibeInput.addEventListener('input', () => {
+                        if (customVibeInput.value.trim().length > 0) {
+                            vibeButtons.forEach((b) => b.classList.remove('selected'));
+                        }
+                    });
+                }
+
+                if ($('lightUpBtn')) {
+                    $('lightUpBtn').addEventListener('click', () => {
+                        const customWord = customVibeInput ? customVibeInput.value.trim() : '';
+                        const finalVibe = customWord || selectedVibe;
+                        if ($('chosenVibeBadge')) $('chosenVibeBadge').textContent = finalVibe;
+                        showScreen('screen-firecracker');
+                    });
+                }
+
+                /* SCREEN 5: Full-Opacity Firecracker Celebration */
+                function startFirecrackerShow() {
+                    const fcCanvas = $('firecrackerCanvas');
+                    if (!fcCanvas) return;
+                    const fcCtx = fcCanvas.getContext('2d');
+                    if (!fcCtx) return;
+
+                    const crackerWrap = $('crackerCenterWrap');
+                    const fuseSpark = $('fuseSparkGroup');
+                    const countdownBar = $('firecrackerCountdownBar');
+
+                    if (crackerWrap) {
+                        crackerWrap.style.opacity = '1';
+                        crackerWrap.style.transform = 'scale(1)';
+                    }
+                    if (fuseSpark) fuseSpark.setAttribute('transform', 'translate(76, 22)');
+                    if (countdownBar) {
+                        countdownBar.classList.remove('countdown-active-5s');
+                        void countdownBar.offsetWidth;
+                        countdownBar.classList.add('countdown-active-5s');
+                    }
+
+                    const host = fcCanvas.parentElement;
+                    const rect = host ? host.getBoundingClientRect() : { width: 400, height: 460 };
+                    fcCanvas.width = rect.width || 400;
+                    fcCanvas.height = rect.height || 460;
+
+                    const VIVID_COLORS = ['#ffd166', '#ff4d94', '#ff7b54', '#ffffff', '#ff99c8', '#ffe66d'];
+                    crackerParticles = [];
+                    crackerEmbers = [];
+
+                    function spawnCrackerBurst(bx, by, count, power) {
+                        for (let i = 0; i < count; i++) {
+                            const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+                            const speed = (Math.random() * 0.65 + 0.35) * power;
+                            crackerParticles.push({
+                                x: bx,
+                                y: by,
+                                vx: Math.cos(angle) * speed,
+                                vy: Math.sin(angle) * speed,
+                                color: VIVID_COLORS[Math.floor(Math.random() * VIVID_COLORS.length)],
+                                size: Math.random() * 3.5 + 2.2,
+                                life: 1,
+                                decay: Math.random() * 0.012 + 0.009
+                            });
+                        }
+                        for (let i = 0; i < 14; i++) {
+                            crackerEmbers.push({
+                                x: bx + (Math.random() - 0.5) * 24,
+                                y: by + (Math.random() - 0.5) * 24,
+                                vx: (Math.random() - 0.5) * 1.8,
+                                vy: Math.random() * 1.5 + 0.5,
+                                color: '#ffd166',
+                                size: Math.random() * 2 + 1.2,
+                                life: 1
+                            });
+                        }
+                    }
+
+                    function renderCrackerLoop() {
+                        fcCtx.fillStyle = 'rgba(20, 6, 14, 0.26)';
+                        fcCtx.fillRect(0, 0, fcCanvas.width, fcCanvas.height);
+
+                        for (let i = crackerParticles.length - 1; i >= 0; i--) {
+                            const p = crackerParticles[i];
+                            p.x += p.vx;
+                            p.y += p.vy;
+                            p.vy += 0.065;
+                            p.vx *= 0.985;
+                            p.life -= p.decay;
+                            if (p.life <= 0) {
+                                crackerParticles.splice(i, 1);
+                                continue;
+                            }
+                            fcCtx.save();
+                            fcCtx.globalAlpha = 1;
+                            fcCtx.shadowBlur = 14;
+                            fcCtx.shadowColor = p.color;
+                            fcCtx.fillStyle = p.color;
+                            fcCtx.beginPath();
+                            fcCtx.arc(p.x, p.y, p.size * Math.max(0.35, p.life), 0, Math.PI * 2);
+                            fcCtx.fill();
+                            fcCtx.restore();
+                        }
+
+                        for (let i = crackerEmbers.length - 1; i >= 0; i--) {
+                            const em = crackerEmbers[i];
+                            em.x += em.vx;
+                            em.y += em.vy;
+                            em.life -= 0.014;
+                            if (em.life <= 0 || em.y > fcCanvas.height) {
+                                crackerEmbers.splice(i, 1);
+                                continue;
+                            }
+                            fcCtx.save();
+                            fcCtx.globalAlpha = 1;
+                            fcCtx.fillStyle = em.color;
+                            fcCtx.fillRect(em.x, em.y, em.size, em.size);
+                            fcCtx.restore();
+                        }
+
+                        crackerRafId = requestAnimationFrame(renderCrackerLoop);
+                    }
+                    renderCrackerLoop();
+
+                    crackerTimers.push(setTimeout(() => {
+                        if (fuseSpark) fuseSpark.setAttribute('transform', 'translate(66, 36)');
+                        spawnCrackerBurst(fcCanvas.width * 0.56, fcCanvas.height * 0.25, 22, 3.2);
+                    }, 450));
+
+                    crackerTimers.push(setTimeout(() => {
+                        if (fuseSpark) fuseSpark.setAttribute('transform', 'translate(60, 52)');
+                        spawnCrackerBurst(fcCanvas.width * 0.5, fcCanvas.height * 0.32, 30, 4.0);
+                    }, 900));
+
+                    crackerTimers.push(setTimeout(() => {
+                        if (crackerWrap) {
+                            crackerWrap.style.opacity = '0';
+                            crackerWrap.style.transform = 'scale(1.4)';
+                        }
+                        spawnCrackerBurst(fcCanvas.width * 0.5, fcCanvas.height * 0.44, 80, 8.0);
+                        spawnCrackerBurst(fcCanvas.width * 0.25, fcCanvas.height * 0.30, 55, 6.5);
+                        spawnCrackerBurst(fcCanvas.width * 0.75, fcCanvas.height * 0.30, 55, 6.5);
+                    }, 1350));
+
+                    crackerInterval = setInterval(() => {
+                        spawnCrackerBurst(
+                            fcCanvas.width * (0.18 + Math.random() * 0.64),
+                            fcCanvas.height * (0.16 + Math.random() * 0.44),
+                            55,
+                            6.6
+                        );
+                    }, 680);
+
+                    crackerTimers.push(setTimeout(() => showScreen('screen-wish'), 5000));
+                }
+
+                /* SCREEN 6: Finale Controls */
+                if ($('fireworksBtn')) {
+                    $('fireworksBtn').addEventListener('click', () => {
+                        launchFireworkBarrage();
+                        spawnConfetti(48);
+                    });
+                }
+                if ($('replayBtn')) {
+                    $('replayBtn').addEventListener('click', () => {
+                        if (nameInput) nameInput.value = '';
+                        if (customVibeInput) customVibeInput.value = '';
+                        currentQuizIndex = 0;
+                        showScreen('screen-name');
+                    });
+                }
+
+                /* Password-Protected Admin Modal */
+                const adminModal = $('adminModal');
+                const adminCard = $('adminCard');
+                const adminAuthView = $('adminAuthView');
+                const adminDataView = $('adminDataView');
+                const adminPassInput = $('adminPassInput');
+                const adminLoginBtn = $('adminLoginBtn');
+                const adminFeedback = $('adminFeedback');
+                const adminLogsList = $('adminLogsList');
+                const logCountBadge = $('logCountBadge');
+
+                function openAdminModal() {
+                    if (!adminModal) return;
+                    if (adminAuthView) adminAuthView.classList.remove('hidden');
+                    if (adminDataView) adminDataView.classList.add('hidden');
+                    if (adminPassInput) adminPassInput.value = '';
+                    if (adminFeedback) adminFeedback.textContent = '';
+                    adminModal.classList.remove('hidden');
+                    adminModal.classList.add('flex');
+                }
+
+                function lockAndCloseAdmin() {
+                    if (!adminModal) return;
+                    if (adminPassInput) adminPassInput.value = '';
+                    if (adminFeedback) adminFeedback.textContent = '';
+                    if (adminDataView) adminDataView.classList.add('hidden');
+                    if (adminAuthView) adminAuthView.classList.remove('hidden');
+                    adminModal.classList.add('hidden');
+                    adminModal.classList.remove('flex');
+                }
+
+                function renderAdminLogs() {
+                    if (!adminLogsList) return;
+                    const logs = loadLogs();
+                    if (logCountBadge) logCountBadge.textContent = String(logs.length);
+                    if (logs.length === 0) {
+                        adminLogsList.innerHTML = '<p class="text-center text-xs text-champagne py-6">No quiz attempts logged yet.</p>';
+                        return;
+                    }
+                    adminLogsList.innerHTML = logs.map((l) => (
+                        '<div class="p-3 rounded-2xl border border-roseSoft/25 bg-blush/50 text-xs space-y-1">' +
+                            '<div class="flex items-center justify-between">' +
+                                '<span class="font-semibold text-plum">' + l.name + ' • Q' + l.questionNumber + '</span>' +
+                                '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ' + (l.passed ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-roseSoft') + '">' +
+                                    (l.passed ? 'Passed' : 'Tried') +
+                                '</span>' +
+                            '</div>' +
+                            '<p class="text-champagne/80">' + l.question + '</p>' +
+                            '<p class="text-plum">Answer: <strong>' + l.answer + '</strong></p>' +
+                            '<p class="text-[10px] text-champagne/60">' + l.timestamp + '</p>' +
+                        '</div>'
+                    )).join('');
+                }
+
+                function handleAdminLogin() {
+                    if (!adminPassInput || adminPassInput.value !== ADMIN_PASSWORD) {
+                        shakeElement(adminCard);
+                        if (adminFeedback) adminFeedback.textContent = 'Wrong password. Access denied!';
+                        if (adminPassInput) adminPassInput.focus();
+                        return;
+                    }
+                    if (adminAuthView) adminAuthView.classList.add('hidden');
+                    if (adminDataView) adminDataView.classList.remove('hidden');
+                    renderAdminLogs();
+                }
+
+                if ($('openAdminBtn')) $('openAdminBtn').addEventListener('click', openAdminModal);
+                if ($('closeAdminBtn1')) $('closeAdminBtn1').addEventListener('click', lockAndCloseAdmin);
+                if ($('lockCloseAdminBtn')) $('lockCloseAdminBtn').addEventListener('click', lockAndCloseAdmin);
+                if (adminLoginBtn) adminLoginBtn.addEventListener('click', handleAdminLogin);
+                if (adminPassInput) {
+                    adminPassInput.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter') {
+                            e.preventDefault();
+                            handleAdminLogin();
+                        }
+                    });
+                }
+
+                if ($('clearLogsBtn')) {
+                    $('clearLogsBtn').addEventListener('click', () => {
+                        try {
+                            localStorage.removeItem(STORAGE_KEY);
+                        } catch (e) {
+                            // ignore
+                        }
+                        renderAdminLogs();
+                    });
+                }
+
+                if (window.location.hash === '#biswa') {
+                    openAdminModal();
+                }
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initApp);
+            } else {
+                initApp();
+            }
+        })();
+    </script>
+</body>
+</html>
